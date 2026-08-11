@@ -1,0 +1,617 @@
+/* ========================================
+   RESET
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   BODY
+======================================== */
+
+body {
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    font-family: Arial, sans-serif;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #fff0f5,
+            #ffd1df
+        );
+
+    color: #542735;
+
+    overflow: hidden;
+}
+
+
+/* ========================================
+   TRANG CÂU HỎI
+======================================== */
+
+.question-page {
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 20px;
+
+    transition:
+        opacity 0.5s ease;
+}
+
+
+/* ========================================
+   CARD
+======================================== */
+
+.question-card {
+
+    width: min(
+        92vw,
+        600px
+    );
+
+    padding: 45px 30px;
+
+    text-align: center;
+
+    background:
+        rgba(255, 255, 255, 0.95);
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 25px 70px
+        rgba(130, 40, 70, 0.2);
+}
+
+
+/* ========================================
+   TRÁI TIM
+======================================== */
+
+.big-heart {
+
+    font-size: 65px;
+
+    animation:
+        heartbeat 1.2s infinite;
+}
+
+
+/* ========================================
+   TITLE
+======================================== */
+
+.question-card h1 {
+
+    font-size: 34px;
+
+    line-height: 1.25;
+
+    margin: 15px 0;
+}
+
+
+/* ========================================
+   CÂU HỎI
+======================================== */
+
+.question-text {
+
+    font-size: 21px;
+
+    line-height: 1.5;
+
+    margin: 20px 0 35px;
+}
+
+
+/* ========================================
+   KHU VỰC BUTTON
+======================================== */
+
+.button-area {
+
+    position: relative;
+
+    min-height: 80px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 20px;
+}
+
+
+/* ========================================
+   BUTTON CHUNG
+======================================== */
+
+.yes-btn,
+.no-btn {
+
+    border: none;
+
+    padding: 14px 25px;
+
+    border-radius: 999px;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease;
+}
+
+
+/* ========================================
+   BUTTON YES
+======================================== */
+
+.yes-btn {
+
+    background: #e95783;
+
+    color: white;
+
+    z-index: 2;
+}
+
+
+.yes-btn:hover {
+
+    transform:
+        scale(1.08);
+}
+
+
+.yes-btn:active {
+
+    transform:
+        scale(0.95);
+}
+
+
+/* ========================================
+   BUTTON NO
+======================================== */
+
+.no-btn {
+
+    background: #eeeeee;
+
+    color: #555;
+
+    position: relative;
+
+    z-index: 3;
+}
+
+
+/*
+    Khi nút bắt đầu chạy,
+    chuyển sang fixed để có thể
+    chạy khắp màn hình
+*/
+
+.no-btn.running {
+
+    position: fixed;
+
+    transition:
+        left 0.18s ease,
+        top 0.18s ease;
+}
+
+
+/* ========================================
+   MESSAGE
+======================================== */
+
+.no-message {
+
+    min-height: 25px;
+
+    margin-top: 15px;
+
+    color: #c84d70;
+
+    font-weight: bold;
+
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   MÀN HÌNH CHÚC MỪNG
+======================================== */
+
+.success {
+
+    position: fixed;
+
+    inset: 0;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background:
+        rgba(255, 224, 235, 0.96);
+
+    z-index: 100;
+
+    text-align: center;
+
+    padding: 20px;
+}
+
+
+/* ========================================
+   BOX CHÚC MỪNG
+======================================== */
+
+.success-box {
+
+    width: min(
+        90vw,
+        550px
+    );
+
+    background: white;
+
+    padding: 45px 30px;
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 25px 70px
+        rgba(120, 30, 60, 0.2);
+
+    animation:
+        pop 0.6s ease;
+}
+
+
+/* ========================================
+   TITLE CHÚC MỪNG
+======================================== */
+
+.success-box h1 {
+
+    font-size:
+        clamp(
+            38px,
+            8vw,
+            65px
+        );
+
+    color: #df4f7d;
+
+    margin: 15px 0;
+}
+
+
+/* ========================================
+   TEXT
+======================================== */
+
+.success-box p {
+
+    font-size: 20px;
+
+    line-height: 1.5;
+
+    margin: 8px 0;
+}
+
+
+/* ========================================
+   EMOJI
+======================================== */
+
+.success-emoji {
+
+    font-size: 35px;
+}
+
+
+/* ========================================
+   BUTTON XEM LẠI
+======================================== */
+
+.main-btn {
+
+    border: none;
+
+    background: #df5b87;
+
+    color: white;
+
+    padding: 13px 25px;
+
+    border-radius: 999px;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    margin-top: 20px;
+
+    transition:
+        transform 0.2s ease;
+}
+
+
+.main-btn:hover {
+
+    transform:
+        scale(1.05);
+}
+
+
+/* ========================================
+   HIDDEN
+======================================== */
+
+.hidden {
+
+    display: none !important;
+}
+
+
+/* ========================================
+   TIM BAY
+======================================== */
+
+.heart-particle {
+
+    position: fixed;
+
+    pointer-events: none;
+
+    font-size: 24px;
+
+    z-index: 150;
+
+    animation:
+        fly 2.5s ease-out forwards;
+}
+
+
+/* ========================================
+   ANIMATION TIM
+======================================== */
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+
+/* ========================================
+   ANIMATION CHÚC MỪNG
+======================================== */
+
+@keyframes pop {
+
+    from {
+
+        transform:
+            scale(0.6);
+
+        opacity: 0;
+    }
+
+    to {
+
+        transform:
+            scale(1);
+
+        opacity: 1;
+    }
+}
+
+
+/* ========================================
+   TIM BAY
+======================================== */
+
+@keyframes fly {
+
+    from {
+
+        transform:
+            translate(0, 0)
+            scale(1);
+
+        opacity: 1;
+    }
+
+    to {
+
+        transform:
+            translate(
+                var(--x),
+                var(--y)
+            )
+            scale(0.2);
+
+        opacity: 0;
+    }
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 768px) {
+
+    .question-card {
+
+        padding:
+            40px 25px;
+    }
+
+
+    .question-card h1 {
+
+        font-size: 30px;
+    }
+
+}
+
+
+/* ========================================
+   ĐIỆN THOẠI
+======================================== */
+
+@media (max-width: 480px) {
+
+    .question-page {
+
+        padding: 15px;
+    }
+
+
+    .question-card {
+
+        width: 100%;
+
+        padding:
+            35px 20px;
+
+        border-radius: 25px;
+    }
+
+
+    .big-heart {
+
+        font-size: 55px;
+    }
+
+
+    .question-card h1 {
+
+        font-size: 27px;
+    }
+
+
+    .question-text {
+
+        font-size: 18px;
+
+        margin:
+            18px 0 30px;
+    }
+
+
+    .button-area {
+
+        min-height: 130px;
+
+        flex-direction: column;
+
+        gap: 12px;
+    }
+
+
+    .yes-btn,
+    .no-btn {
+
+        min-width: 180px;
+
+        min-height: 50px;
+
+        font-size: 15px;
+    }
+
+
+    .success-box {
+
+        padding:
+            35px 20px;
+
+        border-radius: 25px;
+    }
+
+
+    .success-box h1 {
+
+        font-size: 42px;
+    }
+
+
+    .success-box p {
+
+        font-size: 17px;
+    }
+
+
+    .success-emoji {
+
+        font-size: 30px;
+    }
+
+}
+
+
+/* ========================================
+   ĐIỆN THOẠI NHỎ
+======================================== */
+
+@media (max-width: 360px) {
+
+    .question-card {
+
+        padding:
+            28px 16px;
+    }
+
+
+    .question-card h1 {
+
+        font-size: 24px;
+    }
+
+
+    .question-text {
+
+        font-size: 17px;
+    }
+
+}

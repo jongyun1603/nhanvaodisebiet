@@ -1,0 +1,174 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #ffd6e5,
+        #fff0f5
+    );
+
+    color: #4a2633;
+}
+
+
+/* Khung chính */
+
+.container {
+    width: 90%;
+    max-width: 600px;
+
+    text-align: center;
+
+    background: white;
+
+    padding: 40px;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Tiêu đề */
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #8c6270;
+    margin-bottom: 30px;
+}
+
+
+/* Khung câu hỏi */
+
+.quiz-box {
+    padding: 25px;
+}
+
+
+/* Số câu */
+
+#question-number {
+    color: #d85b84;
+
+    font-size: 14px;
+
+    margin-bottom: 15px;
+}
+
+
+/* Câu hỏi */
+
+#question {
+    font-size: 22px;
+
+    margin-bottom: 25px;
+}
+
+
+/* Ô nhập */
+
+#answer {
+    width: 100%;
+
+    padding: 15px;
+
+    font-size: 16px;
+
+    border: 2px solid #f0c2d1;
+
+    border-radius: 12px;
+
+    outline: none;
+
+    text-align: center;
+}
+
+#answer:focus {
+    border-color: #e85d8d;
+}
+
+
+/* Button */
+
+#check-btn {
+    margin-top: 18px;
+
+    padding: 13px 25px;
+
+    border: none;
+
+    border-radius: 999px;
+
+    background: #e85d8d;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+#check-btn:hover {
+    transform: scale(1.05);
+
+    background: #d94d7c;
+}
+
+
+/* Thông báo */
+
+#message {
+    min-height: 25px;
+
+    margin-top: 18px;
+
+    font-weight: bold;
+}
+
+.correct {
+    color: #3ba56c;
+}
+
+.wrong {
+    color: #d84b68;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    #question {
+        font-size: 19px;
+    }
+
+}

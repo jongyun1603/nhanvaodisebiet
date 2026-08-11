@@ -1,0 +1,603 @@
+/* ========================================
+   RESET
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   BODY
+======================================== */
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    background: linear-gradient(
+        135deg,
+        #ffdce9,
+        #fff5f8
+    );
+
+    color: #4b2935;
+
+    overflow-x: hidden;
+}
+
+
+/* ========================================
+   TRANG CHÍNH
+======================================== */
+
+.letter-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 20px;
+
+    text-align: center;
+}
+
+
+/* ========================================
+   TIÊU ĐỀ
+======================================== */
+
+.letter-page h1 {
+    font-size: clamp(28px, 5vw, 45px);
+
+    line-height: 1.2;
+
+    margin-bottom: 10px;
+
+    position: relative;
+
+    z-index: 10;
+}
+
+
+/* ========================================
+   DÒNG HƯỚNG DẪN
+======================================== */
+
+.hint {
+    color: #956275;
+
+    font-size: 16px;
+
+    margin-bottom: 35px;
+
+    position: relative;
+
+    z-index: 10;
+}
+
+
+/* ========================================
+   KHU VỰC PHONG BÌ
+======================================== */
+
+.envelope-container {
+    width: min(90vw, 500px);
+
+    height: 330px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    cursor: pointer;
+
+    perspective: 1000px;
+
+    position: relative;
+
+    z-index: 5;
+}
+
+
+/* ========================================
+   PHONG BÌ
+======================================== */
+
+.envelope {
+    width: 360px;
+    height: 240px;
+
+    position: relative;
+
+    transform-style: preserve-3d;
+
+    filter:
+        drop-shadow(
+            0 20px 20px
+            rgba(90, 30, 50, 0.18)
+        );
+}
+
+
+/* ========================================
+   MẶT SAU PHONG BÌ
+======================================== */
+
+.envelope-back {
+    position: absolute;
+
+    inset: 0;
+
+    background: #e991ab;
+
+    border-radius: 8px;
+
+    z-index: 1;
+}
+
+
+/* ========================================
+   LÁ THƯ
+======================================== */
+
+.letter {
+    position: absolute;
+
+    width: 88%;
+    height: 88%;
+
+    left: 6%;
+    bottom: 5%;
+
+    background: #fffdf8;
+
+    border-radius: 6px;
+
+    z-index: 2;
+
+    /*
+        Cho phép nội dung dài
+        cuộn bên trong lá thư
+    */
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    transition:
+        transform 1s ease;
+}
+
+
+/* ========================================
+   THANH CUỘN CỦA LÁ THƯ
+======================================== */
+
+.letter::-webkit-scrollbar {
+    width: 5px;
+}
+
+.letter::-webkit-scrollbar-thumb {
+    background: #e8a2b8;
+
+    border-radius: 10px;
+}
+
+
+/* ========================================
+   NỘI DUNG LÁ THƯ
+======================================== */
+
+.letter-content {
+    padding: 22px;
+
+    text-align: left;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+
+    opacity: 0;
+
+    transition:
+        opacity 0.8s ease 0.5s;
+}
+
+
+/* ========================================
+   CÁC ĐOẠN VĂN
+======================================== */
+
+.letter-content p {
+    margin-bottom: 14px;
+}
+
+
+/* ========================================
+   CHỮ KÝ
+======================================== */
+
+.signature {
+    text-align: right;
+
+    font-style: italic;
+
+    margin-top: 20px;
+}
+
+
+/* ========================================
+   MẶT TRƯỚC PHONG BÌ
+======================================== */
+
+.envelope-front {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 4;
+
+    background: #ee9db5;
+
+    border-radius: 8px;
+
+    clip-path:
+        polygon(
+            0 0,
+            50% 55%,
+            100% 0,
+            100% 100%,
+            0 100%
+        );
+}
+
+
+/* ========================================
+   NẮP PHONG BÌ
+======================================== */
+
+.envelope-flap {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 5;
+
+    background: #f4b1c5;
+
+    clip-path:
+        polygon(
+            0 0,
+            100% 0,
+            50% 57%
+        );
+
+    transform-origin: top center;
+
+    transition:
+        transform 0.9s ease;
+}
+
+
+/* ========================================
+   CON DẤU TRÁI TIM
+======================================== */
+
+.seal {
+    position: absolute;
+
+    z-index: 6;
+
+    top: 46%;
+    left: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    width: 50px;
+    height: 50px;
+
+    border-radius: 50%;
+
+    background: #d94f79;
+
+    color: white;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    font-size: 23px;
+
+    transition:
+        opacity 0.4s ease;
+}
+
+
+/* ========================================
+   KHI CLICK MỞ PHONG BÌ
+======================================== */
+
+
+/*
+    Nắp phong bì mở lên
+*/
+
+.envelope-container.open
+.envelope-flap {
+
+    transform:
+        rotateX(180deg);
+
+    z-index: 1;
+}
+
+
+/*
+    Lá thư bay lên một chút
+    nhưng không che tiêu đề
+*/
+
+.envelope-container.open
+.letter {
+
+    transform:
+        translateY(-75px);
+
+    z-index: 7;
+}
+
+
+/*
+    Nội dung thư hiện ra
+*/
+
+.envelope-container.open
+.letter-content {
+
+    opacity: 1;
+}
+
+
+/*
+    Ẩn con dấu
+*/
+
+.envelope-container.open
+.seal {
+
+    opacity: 0;
+}
+
+
+/* ========================================
+   BUTTON TIẾP TỤC
+======================================== */
+
+.continue-btn {
+    margin-top: 5px;
+
+    padding: 14px 28px;
+
+    border: none;
+
+    border-radius: 999px;
+
+    background: #df5b87;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+
+    position: relative;
+
+    z-index: 20;
+}
+
+
+.continue-btn:hover {
+    transform:
+        translateY(-2px)
+        scale(1.03);
+
+    background: #d94d7c;
+}
+
+
+.continue-btn:active {
+    transform: scale(0.97);
+}
+
+
+/* ========================================
+   HIDDEN
+======================================== */
+
+.hidden {
+    display: none;
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 768px) {
+
+    .letter-page {
+        padding: 25px 15px;
+    }
+
+
+    .letter-page h1 {
+        font-size: 32px;
+    }
+
+
+    .envelope-container {
+        height: 310px;
+    }
+
+}
+
+
+/* ========================================
+   ĐIỆN THOẠI
+======================================== */
+
+@media (max-width: 480px) {
+
+    .letter-page {
+        padding: 20px 12px;
+    }
+
+
+    .letter-page h1 {
+        font-size: 27px;
+
+        line-height: 1.25;
+
+        margin-bottom: 8px;
+    }
+
+
+    .hint {
+        font-size: 14px;
+
+        margin-bottom: 20px;
+    }
+
+
+    .envelope-container {
+        width: 100%;
+
+        height: 275px;
+    }
+
+
+    .envelope {
+        width: 300px;
+
+        height: 200px;
+    }
+
+
+    /*
+        Lá thư trên điện thoại
+    */
+
+    .letter {
+        width: 88%;
+
+        height: 88%;
+    }
+
+
+    .letter-content {
+        padding: 15px;
+
+        font-size: 12px;
+
+        line-height: 1.5;
+    }
+
+
+    .letter-content p {
+        margin-bottom: 8px;
+    }
+
+
+    /*
+        Khi mở trên điện thoại
+    */
+
+    .envelope-container.open
+    .letter {
+
+        transform:
+            translateY(-70px);
+    }
+
+
+    .seal {
+        width: 44px;
+
+        height: 44px;
+
+        font-size: 20px;
+    }
+
+
+    .continue-btn {
+        margin-top: 0;
+
+        padding: 13px 25px;
+
+        font-size: 15px;
+    }
+
+}
+
+
+/* ========================================
+   ĐIỆN THOẠI RẤT NHỎ
+======================================== */
+
+@media (max-width: 360px) {
+
+    .letter-page h1 {
+        font-size: 24px;
+    }
+
+
+    .hint {
+        font-size: 13px;
+    }
+
+
+    .envelope-container {
+        height: 250px;
+    }
+
+
+    .envelope {
+        width: 270px;
+
+        height: 180px;
+    }
+
+
+    .letter-content {
+        padding: 12px;
+
+        font-size: 10px;
+
+        line-height: 1.45;
+    }
+
+
+    .envelope-container.open
+    .letter {
+
+        transform:
+            translateY(-60px);
+    }
+
+}
